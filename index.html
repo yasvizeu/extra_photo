@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paulo · Photographer English Practice</title>
+
+  <style>
+    :root {
+      --bg: #050018;
+      --bg2: #12052c;
+      --paper: #f6f2ea;
+      --text: #f5f5f7;
+      --muted: #cbc3e7;
+      --purple: #8d7bff;
+      --orange: #d58d4b;
+      --line: rgba(255,255,255,.12);
+      --green: #79dba4;
+      --red: #ff8f8f;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      min-height:100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(141,123,255,.16), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(213,141,75,.12), transparent 24%),
+        linear-gradient(145deg, var(--bg), var(--bg2));
+      color:var(--text);
+      padding:18px 14px 90px;
+      line-height:1.6;
+    }
+
+    .container {
+      width:min(940px,100%);
+      margin:auto;
+    }
+
+    .hero {
+      position:relative;
+      overflow:hidden;
+      border-radius:34px;
+      padding:34px 22px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(213,141,75,.18), transparent 34%),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      margin-bottom:24px;
+      box-shadow:0 22px 60px rgba(0,0,0,.28);
+    }
+
+    .eyebrow {
+      color:#efc18f;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:.72rem;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+
+    h1 {
+      font-size:clamp(3rem,14vw,5.5rem);
+      line-height:.9;
+      letter-spacing:-.07em;
+      margin-bottom:16px;
+    }
+
+    .script {
+      color:var(--purple);
+      font-style:italic;
+    }
+
+    .hero p {
+      color:var(--muted);
+      max-width:700px;
+    }
+
+    .hero-actions {
+      display:grid;
+      gap:10px;
+      margin-top:22px;
+    }
+
+    .btn {
+      border:none;
+      border-radius:999px;
+      padding:14px 16px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s ease;
+      width:100%;
+    }
+
+    .btn.primary {
+      background:var(--paper);
+      color:#1c1038;
+    }
+
+    .progress-wrap {
+      position:sticky;
+      top:8px;
+      z-index:20;
+      backdrop-filter:blur(16px);
+      background:rgba(5,0,24,.78);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:24px;
+      padding:14px;
+      margin:24px 0 28px;
+    }
+
+    .progress-head {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      color:var(--muted);
+      font-size:.86rem;
+      margin-bottom:10px;
+    }
+
+    .progress-head strong {
+      color:var(--paper);
+    }
+
+    .bar {
+      height:11px;
+      border-radius:999px;
+      overflow:hidden;
+      background:rgba(255,255,255,.08);
+    }
+
+    .fill {
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--purple), #efc18f);
+      transition:.3s ease;
+    }
+
+    .section-title {
+      margin:38px 0 16px;
+    }
+
+    .section-title span {
+      color:#efc18f;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:.72rem;
+      font-weight:900;
+    }
+
+    .section-title h2 {
+      font-size:clamp(2rem,8vw,3.5rem);
+      line-height:1;
+      letter-spacing:-.06em;
+      margin-top:6px;
+    }
+
+    .paper {
+      background:linear-gradient(145deg, rgba(255,250,242,.98), rgba(246,242,234,.95));
+      color:#241942;
+      border-radius:30px;
+      padding:26px 22px;
+      box-shadow:0 20px 50px rgba(0,0,0,.24);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .paper::before {
+      content:"";
+      position:absolute;
+      width:74px;
+      height:18px;
+      background:rgba(213,141,75,.25);
+      right:26px;
+      top:14px;
+      border-radius:4px;
+      transform:rotate(5deg);
+    }
+
+    .paper p {
+      margin-bottom:14px;
+      line-height:1.8;
+    }
+
+    .exercise-list {
+      display:grid;
+      gap:16px;
+    }
+
+    .exercise-card {
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      border-radius:24px;
+      padding:18px;
+    }
+
+    .exercise-card.done {
+      border-color:rgba(121,219,164,.5);
+      background:rgba(121,219,164,.08);
+    }
+
+    .question {
+      font-weight:900;
+      line-height:1.45;
+      margin-bottom:8px;
+    }
+
+    .prompt {
+      color:var(--muted);
+      font-size:.92rem;
+      margin-bottom:12px;
+    }
+
+    .answer-row {
+      display:grid;
+      gap:10px;
+    }
+
+    input[type="text"], textarea {
+      width:100%;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+      border-radius:16px;
+      padding:14px;
+      outline:none;
+      font:inherit;
+    }
+
+    textarea {
+      min-height:120px;
+      resize:vertical;
+    }
+
+    .check-btn {
+      border:none;
+      border-radius:16px;
+      padding:14px 16px;
+      background:var(--orange);
+      color:#1c1038;
+      font-weight:950;
+      cursor:pointer;
+    }
+
+    .feedback {
+      min-height:22px;
+      margin-top:10px;
+      font-size:.92rem;
+      color:var(--muted);
+    }
+
+    .feedback.good {
+      color:var(--green);
+      font-weight:800;
+    }
+
+    .options {
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .option {
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:16px;
+      padding:13px;
+      text-align:left;
+      cursor:pointer;
+    }
+
+    .option.correct {
+      background:rgba(121,219,164,.16);
+      border-color:rgba(121,219,164,.48);
+    }
+
+    .option.wrong {
+      background:rgba(255,143,143,.12);
+      border-color:rgba(255,143,143,.38);
+    }
+
+    .command-box {
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      padding:18px;
+      display:grid;
+      gap:10px;
+    }
+
+    .command {
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      font-weight:700;
+    }
+
+    .completion {
+      margin-top:40px;
+      text-align:center;
+      border-radius:30px;
+      padding:34px 20px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(141,123,255,.16), transparent 30%),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+    }
+
+    .completion h2 {
+      font-size:clamp(2rem,10vw,3.8rem);
+      line-height:1;
+      letter-spacing:-.06em;
+      margin-bottom:12px;
+    }
+
+    .completion p {
+      color:var(--muted);
+    }
+
+    @media (min-width:760px) {
+      body {
+        padding:28px 20px 90px;
+      }
+
+      .hero {
+        padding:46px;
+      }
+
+      .hero-actions,
+      .answer-row {
+        grid-template-columns:1fr auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <section class="hero">
+      <div class="eyebrow">Photographer English · Wedding Commands · Will</div>
+
+      <h1>
+        Paulo’s<br>
+        <span class="script">Practice ✦</span>
+      </h1>
+
+      <p>
+        Today you are going to practice English for photographers, directions during photoshoots, future with <strong>will</strong>, phrasal verbs and natural conversation.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn primary" onclick="document.getElementById('text').scrollIntoView({behavior:'smooth'})">
+          Start Practice
+        </button>
+      </div>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-head">
+        <strong id="progressText">0 completed</strong>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="bar">
+        <div class="fill" id="fill"></div>
+      </div>
+    </section>
+
+    <div class="section-title" id="text">
+      <span>Reading</span>
+      <h2>A Photographer On The Street</h2>
+    </div>
+
+    <section class="paper">
+      <p>
+        “Hey, excuse me… are you Paulo?”
+      </p>
+
+      <p>
+        “I follow your work on Instagram and your pictures are incredible.
+        Actually, my wife and I are looking for a photographer for our anniversary.”
+      </p>
+
+      <p>
+        “The light, the poses and the emotions are amazing.
+        We are a little nervous because we are not photogenic.”
+      </p>
+
+      <p>
+        “Do you usually help people during the photoshoot?
+        I am afraid of looking awkward in pictures.”
+      </p>
+
+      <p>
+        “Also, how do you direct couples during romantic sessions?
+        Your work looks so natural and delicate.”
+      </p>
+    </section>
+
+    <div class="section-title">
+      <span>Interpretation</span>
+      <h2>Understanding The Text</h2>
+    </div>
+
+    <section class="exercise-list">
+
+      <div class="exercise-card" data-id="1">
+        <div class="question">1. Why did the man stop Paulo?</div>
+
+        <div class="options">
+          <button class="option">Because Paulo is a doctor.</button>
+          <button class="option" data-correct="true">Because he likes Paulo’s work.</button>
+          <button class="option">Because Paulo lost his camera.</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="2">
+        <div class="question">2. How does the couple feel?</div>
+
+        <div class="options">
+          <button class="option">Angry</button>
+          <button class="option" data-correct="true">Nervous</button>
+          <button class="option">Bored</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="3">
+        <div class="question">3. What does he think about Paulo’s work?</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="He thinks it is incredible" data-alt="He thinks the pictures are incredible,The work is incredible" placeholder="Type your answer...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+    </section>
+
+    <div class="section-title">
+      <span>Commands</span>
+      <h2>Photographer English</h2>
+    </div>
+
+    <section class="command-box">
+      <div class="command">Wrap your arms around her.</div>
+      <div class="command">Hold her hands.</div>
+      <div class="command">Look at each other.</div>
+      <div class="command">Stand beside him.</div>
+      <div class="command">Kiss her forehead.</div>
+      <div class="command">Walk slowly and smile.</div>
+      <div class="command">Look at me.</div>
+      <div class="command">Focus here.</div>
+    </section>
+
+    <div class="section-title">
+      <span>Practice</span>
+      <h2>Complete The Commands</h2>
+    </div>
+
+    <section class="exercise-list">
+
+      <div class="exercise-card" data-id="4">
+        <div class="question">4. Wrap your arms ______ her.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="around" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="5">
+        <div class="question">5. Look ______ me.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="at" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="6">
+        <div class="question">6. Stand ______ Joana.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="beside" data-alt="next to" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="7">
+        <div class="question">7. Look at ______ other.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="each" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+    </section>
+
+    <div class="section-title">
+      <span>Future</span>
+      <h2>Will / Won’t</h2>
+    </div>
+
+    <section class="exercise-list">
+
+      <div class="exercise-card" data-id="8">
+        <div class="question">8. Transform into future:</div>
+        <div class="prompt">I go to the wedding tomorrow.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="I will go to the wedding tomorrow" data-alt="I'll go to the wedding tomorrow" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="9">
+        <div class="question">9. Complete:</div>
+        <div class="prompt">Paulo ______ watch Mario but Alice will.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="won't" data-alt="will not" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="10">
+        <div class="question">10. Their parents ______ be at the wedding.</div>
+
+        <div class="answer-row">
+          <input type="text" data-answer="won't" data-alt="will not" placeholder="Type here...">
+          <button class="check-btn">Check</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+    </section>
+
+    <div class="section-title">
+      <span>Vocabulary</span>
+      <h2>Pretend vs Intend</h2>
+    </div>
+
+    <section class="exercise-list">
+
+      <div class="exercise-card" data-id="11">
+        <div class="question">11. I ______ to take pictures tomorrow.</div>
+
+        <div class="options">
+          <button class="option" data-correct="true">intend</button>
+          <button class="option">pretend</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise-card" data-id="12">
+        <div class="question">12. You can ______ I am not here.</div>
+
+        <div class="options">
+          <button class="option">intend</button>
+          <button class="option" data-correct="true">pretend</button>
+        </div>
+
+        <div class="feedback"></div>
+      </div>
+
+    </section>
+
+    <div class="section-title">
+      <span>Writing</span>
+      <h2>Respond As Paulo</h2>
+    </div>
+
+    <section class="exercise-list">
+
+      <div class="exercise-card">
+        <div class="question">How would you answer this client?</div>
+
+        <div class="prompt">
+          “Do you usually help people during the photoshoot?”
+        </div>
+
+        <textarea placeholder="Write as Paulo..."></textarea>
+      </div>
+
+      <div class="exercise-card">
+        <div class="question">Write 5 commands you would use during a couple photoshoot.</div>
+
+        <textarea placeholder="Example: Look at each other..."></textarea>
+      </div>
+
+    </section>
+
+    <section class="completion">
+      <h2>Great job ✦</h2>
+
+      <p>
+        Today you practiced photographer English, wedding directions, future with will and professional communication.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const totalExercises = document.querySelectorAll('.exercise-card[data-id]').length;
+    const completed = new Set();
+
+    function normalize(text) {
+      return String(text || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[‘’`´]/g, "'")
+        .replace(/[?.!,;:]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function acceptedAnswers(input) {
+      return [input.dataset.answer, input.dataset.alt || '']
+        .join(',')
+        .split(',')
+        .map(item => normalize(item))
+        .filter(Boolean);
+    }
+
+    function updateProgress() {
+      const count = completed.size;
+      const percent = totalExercises ? Math.round((count / totalExercises) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${count} completed`;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('fill').style.width = `${percent}%`;
+    }
+
+    function markDone(card) {
+      const id = card.dataset.id;
+
+      if (!completed.has(id)) {
+        completed.add(id);
+        card.classList.add('done');
+        updateProgress();
+      }
+    }
+
+    document.querySelectorAll('.check-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.exercise-card');
+        const input = card.querySelector('input');
+        const feedback = card.querySelector('.feedback');
+
+        const user = normalize(input.value);
+        const accepted = acceptedAnswers(input);
+
+        if (!user) {
+          feedback.textContent = 'Type your answer first.';
+          return;
+        }
+
+        if (accepted.includes(user)) {
+          feedback.textContent = '✅ Correct!';
+          feedback.className = 'feedback good';
+          markDone(card);
+        } else {
+          feedback.textContent = '❌ Try again.';
+          feedback.className = 'feedback';
+        }
+      });
+    });
+
+    document.querySelectorAll('.option').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.exercise-card');
+        const feedback = card.querySelector('.feedback');
+        const options = card.querySelectorAll('.option');
+
+        options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+
+        if (button.dataset.correct === 'true') {
+          button.classList.add('correct');
+          feedback.textContent = '✅ Correct!';
+          feedback.className = 'feedback good';
+          markDone(card);
+        } else {
+          button.classList.add('wrong');
+          feedback.textContent = '❌ Try again.';
+          feedback.className = 'feedback';
+        }
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
